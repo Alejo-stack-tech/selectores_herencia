@@ -1,0 +1,116 @@
+/* Estilos globales usando herencia y cascada */
+
+* {
+    box-sizing: border-box;
+    border: 1px solid rgba(0, 0, 0, 0.1); /* Añade un borde sutil para visualizar */
+}
+/* Estilos base en el body - se heredan a todos los elementos descendientes */
+body {
+    font-family: 'Arial', sans-serif;
+    color: #333333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+/* Estilos para encabezados - heredan fuente y color base, pero cambian tamaño y color */
+h1 {
+    font-size: 2.5em;
+    color: #0056b3;
+    
+}
+h1, h2 {
+    margin-bottom: 0.5em;
+}
+
+h2 {
+    font-size: 2em;
+    color: #007bff;
+    margin-top: 1.5em;
+    
+}
+
+/* Estilos para párrafos - heredan fuente, color y line-height del body */
+p {
+    margin-bottom: 1em;
+    /* Conflicto creado como explicacion de especificidad con ID */
+    color: blue;
+}
+
+/* Estilos para listas - heredan fuente y color */
+ul {
+    margin-left: 20px;
+}
+
+li {
+    margin-bottom: 0.5em;
+}
+
+/* Estilos para secciones - agregan padding sin repetir márgenes */
+.card {
+    background-color: #ffffff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.text-secondary {
+    font-size: 0.9em;
+    color: #666666;
+}
+
+/* Clase para resaltar - sobrescribe color usando cascada */
+.highlight {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding-left: 10px;
+}
+
+.highlight p {
+    color: #856404;
+}
+
+/* Estilos para header y footer - usan herencia del body */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+   
+}
+#footer-info {
+    background-color: lightgrey; /* Para que sea más visible */
+    color: red; /* Este es el color con más especificidad */
+}
+
+/* 1. Combinador Descendiente  */
+/* Selecciona TODOS los párrafos (p) que están DENTRO de un <section>,
+ * sin importar qué tan profundos estén.
+    */
+    
+section p {
+    border-bottom: 2px dashed orange;
+}
+
+
+/* 2. Combinador Hijo Directo (>) */
+/* Selecciona solo los párrafos (p) que son HIJOS DIRECTOS de un <header>.
+ * Si hubiera un <div> en medio, no se aplicarían.
+ */
+header > p {
+    color: darkgreen;
+}
+
+
+/* 3. Combinador Hermano Adyacente (+) */
+/* Selecciona el PRIMER elemento <p> que está INMEDIATAMENTE después
+ * de un <h2>, ambos deben compartir el mismo padre.
+ */
+h2 + p {
+    background-color: #e6f7ff; /* Fondo azul claro */
+}
